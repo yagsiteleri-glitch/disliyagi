@@ -549,7 +549,9 @@ const resolvedOgImage = rawOgImage.startsWith('http') ? rawOgImage : new URL(raw
             <span class="policy-sep">/</span>
             <a href="/cerez-politikasi">Çerez Politikası</a>
             <span class="policy-sep">/</span>
-            <a href="https://essabilisim.com/" target="_blank" rel="noopener noreferrer">Made by Essa Bilişim</a>
+            <a href="https://essabilisim.com/" target="_blank" rel="noopener noreferrer" class="footer-essa-logo-link" title="Essa Bilişim" aria-label="Essa Bilişim">
+              <img src="/images/essa-bilisim-logo-white.png" alt="Essa Bilişim" class="footer-essa-logo-img" width="58" height="28" loading="lazy" />
+            </a>
           </nav>
         </div>
       </div>
@@ -1064,6 +1066,23 @@ const resolvedOgImage = rawOgImage.startsWith('http') ? rawOgImage : new URL(raw
   .policy-sep {
     color: #334155;
     font-size: 12px;
+  }
+
+  .footer-essa-logo-link {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.92;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .footer-essa-logo-link:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+  .footer-essa-logo-img {
+    height: 28px;
+    width: auto;
+    display: block;
+    object-fit: contain;
   }
 
   /* --- MOBILE HEADER & DRAWER STYLES --- */
