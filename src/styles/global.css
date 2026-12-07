@@ -410,3 +410,14 @@ h2.section-heading span.accent-highlight {
 html {
   scroll-behavior: smooth;
 }
+
+/* Hide floating WhatsApp widget smoothly when footer bottom bar is visible */
+.floating-chaty-container {
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+.floating-chaty-container.chaty-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(16px) scale(0.92) !important;
+}

@@ -653,6 +653,32 @@ const resolvedOgImage = rawOgImage.startsWith('http') ? rawOgImage : new URL(raw
       } else {
         setupMobileMenu();
       }
+    
+
+      function setupChatyFooterVisibility() {
+        const chaty = document.querySelector('.floating-chaty-container');
+        const footerBottom = document.querySelector('.footer-bottom-bar');
+        if (!chaty || !footerBottom) return;
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                chaty.classList.add('chaty-hidden');
+              } else {
+                chaty.classList.remove('chaty-hidden');
+              }
+            });
+          }, { threshold: 0.05 });
+          observer.observe(footerBottom);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupChatyFooterVisibility);
+      } else {
+        setupChatyFooterVisibility();
+      }
     </script>
   </body>
 </html>
